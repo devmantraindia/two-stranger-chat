@@ -3,99 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two Stranger — chat with new people</title>
-<meta name="description" content="Private 1-on-1 anonymous text chat with a random stranger. No account, nothing saved. 18+ only.">
+<title>Two Strangers — Chat · Connect · Maybe Fall…</title>
+<meta name="description" content="Anonymous 1-on-1 text chat with a random stranger. No account, nothing saved. 18+ only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:#17122b;background:#f6f4fb;background-image:linear-gradient(#e7e1f5 1px,transparent 1px),linear-gradient(90deg,#e7e1f5 1px,transparent 1px);background-size:36px 36px}
-  .wrap{max-width:760px;margin:0 auto;padding:28px 16px 48px}
-  .card{background:#fff;border:1px solid #ddd4f2;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(80,40,160,.08);margin-bottom:18px}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
-  .logo{width:36px;height:36px;border-radius:10px;background:#17122b;color:#c4b5fd;display:grid;place-items:center;font-size:18px}
-  .live{font-family:ui-monospace,monospace;font-size:13px;border:1px solid #ddd4f2;border-radius:999px;padding:6px 12px;background:#faf8ff}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px}
-  h1{font-size:clamp(34px,7vw,54px);line-height:1.05;letter-spacing:-.02em;margin:34px 0 12px}
-  .sub{color:#5b5470;font-size:18px;margin:0 0 26px}
-  .cta{width:100%;padding:18px;border:0;border-radius:16px;background:#17122b;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
-  .cta:hover{background:#7c3aed}
-  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;border-top:1px solid #eee8fa;padding-top:20px}
-  .feats b{display:block;margin-top:4px} .num{font-family:ui-monospace,monospace;color:#7c3aed;font-size:13px}
-  .fine{color:#8a82a3;font-size:14px;text-align:center;margin:20px 0 0}
-  h2{font-size:26px;letter-spacing:-.01em;margin:0 0 18px}
-  .step{display:flex;gap:16px;padding:14px 0;border-top:1px solid #f0ebfa} .step:first-of-type{border-top:0}
-  .step .num{font-size:22px;font-weight:700} .step h3{margin:0 0 4px} .step p{margin:0;color:#5b5470}
-  details{border-top:1px solid #f0ebfa;padding:14px 0} details:first-of-type{border-top:0}
-  summary{font-weight:700;cursor:pointer} details p{color:#5b5470;margin:8px 0 0}
-  footer{text-align:center;color:#8a82a3;font-size:14px;padding:8px}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,sans-serif;color:#fff;background:#07010f;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background:
+    radial-gradient(600px 400px at 15% 0%,rgba(124,58,237,.45),transparent 60%),
+    radial-gradient(600px 400px at 90% 20%,rgba(236,72,153,.35),transparent 60%),
+    radial-gradient(800px 500px at 50% 110%,rgba(168,85,247,.5),transparent 60%);pointer-events:none}
+  .wrap{position:relative;max-width:560px;margin:0 auto;padding:22px 18px 60px;text-align:center}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .burger{font-size:26px;color:#e9d5ff;background:none;border:0}
+  .online{border:1px solid rgba(217,70,239,.6);border-radius:999px;padding:8px 16px;background:rgba(40,0,60,.55);font-size:14px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22ff66;box-shadow:0 0 10px #22ff66;margin-right:7px}
+  .hearts{font-size:44px;margin-top:18px;filter:drop-shadow(0 0 14px rgba(236,72,153,.9))}
+  h1{font-family:"Dancing Script",cursive;font-size:clamp(52px,13vw,78px);margin:0;line-height:1.05;font-weight:700}
+  h1 .pink{color:#ff2fb3;text-shadow:0 0 22px rgba(255,47,179,.8)}
+  .tag{letter-spacing:.14em;color:#f5e6ff;margin:10px 0 6px}
+  .bighearts{font-size:110px;line-height:1.15;filter:drop-shadow(0 0 26px rgba(168,85,247,.95))}
+  .quote{border:1px solid rgba(168,85,247,.55);background:rgba(46,8,84,.55);border-radius:22px;padding:20px;font-family:"Dancing Script",cursive;font-size:30px;margin:10px 0 22px}
+  .quote .pink{color:#ff2fb3}
+  .cta{width:100%;padding:20px;border:0;border-radius:999px;background:linear-gradient(90deg,#ff2fb3,#7c3aed);color:#fff;font-size:21px;font-weight:800;cursor:pointer;box-shadow:0 0 34px rgba(217,70,239,.65)}
+  .cta:hover{filter:brightness(1.12)}
+  .or{display:flex;align-items:center;gap:14px;color:#e9d5ff;margin:20px 0}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#a855f7,transparent)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ghost{padding:17px;border-radius:18px;border:1px solid rgba(168,85,247,.6);background:rgba(46,8,84,.5);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:1px solid rgba(168,85,247,.55);background:rgba(46,8,84,.5);border-radius:22px;padding:20px 10px;margin-top:18px}
+  .feats div{font-size:14px}.feats .ic{font-size:24px;display:block;margin-bottom:6px}
+  .foot{font-family:"Dancing Script",cursive;font-size:34px;margin-top:30px;line-height:1.25}
+  .foot .pink{color:#ff2fb3;text-shadow:0 0 18px rgba(255,47,179,.8)}
+  .card{text-align:left;border:1px solid rgba(168,85,247,.45);background:rgba(30,5,58,.65);border-radius:22px;padding:22px;margin-top:18px}
+  .card h2{margin:0 0 12px;font-size:22px}.card p,.card li{color:#e9d5ff}
+  details{border-top:1px solid rgba(168,85,247,.3);padding:12px 0}summary{font-weight:700;cursor:pointer}
   /* chat */
-  #chatView{display:none;flex-direction:column;height:calc(100dvh - 56px)}
-  #chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0}
-  .msg{max-width:80%;padding:10px 14px;border-radius:18px;background:#efeaff;align-self:flex-start;word-wrap:break-word}
-  .me{background:#7c3aed;color:#fff;align-self:flex-end}
-  .sys{align-self:center;background:none;color:#8a82a3;font-size:14px;text-align:center}
-  form{display:flex;gap:8px} input{flex:1;padding:13px 16px;border-radius:999px;border:1px solid #ddd4f2;font-size:16px}
-  form button{padding:13px 18px;border:0;border-radius:999px;background:#7c3aed;color:#fff;font-weight:700;cursor:pointer}
-  form button:disabled{opacity:.5} #skipBtn{background:#efeaff;color:#17122b}
-  @media(max-width:560px){.feats{grid-template-columns:1fr}.card{padding:22px}}
+  #chatView{display:none;flex-direction:column;height:calc(100dvh - 44px);text-align:left}
+  #chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px 2px}
+  .msg{max-width:80%;padding:11px 15px;border-radius:18px;background:rgba(76,29,149,.75);align-self:flex-start;word-wrap:break-word}
+  .me{background:linear-gradient(90deg,#ff2fb3,#7c3aed);align-self:flex-end}
+  .sys{align-self:center;background:none;color:#d8b4fe;font-size:14px;text-align:center}
+  form{display:flex;gap:8px}input{flex:1;padding:14px 16px;border-radius:999px;border:1px solid rgba(168,85,247,.6);background:rgba(30,5,58,.8);color:#fff;font-size:16px}
+  form button{padding:14px 18px;border:0;border-radius:999px;background:linear-gradient(90deg,#ff2fb3,#7c3aed);color:#fff;font-weight:800;cursor:pointer}
+  form button:disabled{opacity:.5}#skipBtn{background:rgba(76,29,149,.75)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="homeView">
-    <section class="card">
-      <div class="top">
-        <div class="brand"><span class="logo">💜</span> Two Stranger</div>
-        <span class="live"><span class="dot"></span>anonymous · 18+</span>
-      </div>
-      <h1>Meet someone new, one chat at a time.</h1>
-      <p class="sub">Private 1-on-1 text conversations. No account required.</p>
-      <button class="cta" id="startBtn">Start a conversation →</button>
-      <div class="feats">
-        <div><span class="num">01</span><b>Instant &amp; Anonymous</b></div>
-        <div><span class="num">02</span><b>Never Saved</b></div>
-        <div><span class="num">03</span><b>Safe &amp; Moderated</b></div>
-      </div>
-      <p class="fine">Conversations vanish when you disconnect. Strictly 18+.</p>
-    </section>
+    <div class="top"><button class="burger" aria-label="Menu">☰</button><span class="online"><span class="dot"></span>Online now · 18+</span></div>
+    <div class="hearts">💗💜</div>
+    <h1>Two <span class="pink">Strangers</span></h1>
+    <p class="tag">Chat · Connect · Maybe Fall… ♡</p>
+    <div class="bighearts">💜💖</div>
+    <div class="quote">We Were <span class="pink">Strangers</span>,<br>Until We <span class="pink">Met</span>. ♡</div>
+    <button class="cta" id="startBtn">🔀&nbsp; Find a Stranger &nbsp;→</button>
+    <div class="or">or</div>
+    <div class="row">
+      <button class="ghost" id="openChatBtn">💬 Open Chat</button>
+      <button class="ghost" id="lettersBtn">💌 Secret Letters</button>
+    </div>
+    <div class="feats">
+      <div><span class="ic">🛡️</span>100%<br>Anonymous</div>
+      <div><span class="ic">⚡</span>Instant<br>Connection</div>
+      <div><span class="ic">💗</span>Safe &amp;<br>Private</div>
+    </div>
+    <p class="foot"><span class="pink">Two Strangers…</span><br>Infinite Possibilities ♡</p>
 
-    <section class="card">
-      <h2>How it works</h2>
-      <div class="step"><span class="num">1</span><div><h3>Press Start</h3><p>No account, no email, no phone number.</p></div></div>
-      <div class="step"><span class="num">2</span><div><h3>Get matched</h3><p>We pair you instantly with a random stranger who is online.</p></div></div>
-      <div class="step"><span class="num">3</span><div><h3>Chat &amp; skip anytime</h3><p>Not feeling it? Skip and meet someone new.</p></div></div>
+    <section class="card"><h2>How it works</h2>
+      <p>1. Press <b>Find a Stranger</b> — no account, no email, no phone number.</p>
+      <p>2. Get matched instantly with a random stranger who is online.</p>
+      <p>3. Chat freely, skip anytime. Messages are never saved.</p>
     </section>
-
-    <section class="card">
-      <h2>Stay safe</h2>
-      <div class="step"><span class="num">01</span><div><h3>Keep personal info private</h3><p>Never share your name, number, address or social handles.</p></div></div>
-      <div class="step"><span class="num">02</span><div><h3>Skip suspicious links</h3><p>Do not click unfamiliar links or download files.</p></div></div>
-      <div class="step"><span class="num">03</span><div><h3>Leave anytime</h3><p>If someone is rude, skip them instantly.</p></div></div>
+    <section class="card"><h2>FAQ</h2>
+      <details open><summary>Is it free?</summary><p>Yes. No sign-up needed.</p></details>
+      <details><summary>Are chats saved?</summary><p>No. When the chat ends, messages vanish.</p></details>
+      <details><summary>Who can use it?</summary><p>Adults only, 18+.</p></details>
     </section>
-
-    <section class="card">
-      <h2>FAQ</h2>
-      <details open><summary>Is it free? Do I need to sign up?</summary><p>Yes, free. No account, email or phone number needed.</p></details>
-      <details><summary>Are my messages saved?</summary><p>No. Messages are relayed live and never stored. When the chat ends, they vanish.</p></details>
-      <details><summary>Who can use it?</summary><p>Adults only — you must be 18 or older.</p></details>
-    </section>
-    <footer>Two Stranger · 18+ only · Chats are never saved</footer>
   </div>
 
-  <section class="card" id="chatView">
-    <div class="top">
-      <div class="brand"><span class="logo">💜</span> Two Stranger</div>
-      <span class="live"><span class="dot"></span><span id="status">connecting…</span></span>
-    </div>
+  <div id="chatView">
+    <div class="top"><span style="font-family:'Dancing Script',cursive;font-size:32px">Two <span style="color:#ff2fb3">Strangers</span></span>
+    <span class="online"><span class="dot"></span><span id="status">connecting…</span></span></div>
     <div id="chat"></div>
     <form id="bar">
       <button type="button" id="skipBtn">Skip</button>
       <input id="text" placeholder="Type a message…" autocomplete="off" disabled>
       <button id="sendBtn" disabled>Send</button>
     </form>
-  </section>
+  </div>
 </div>
 <script>
-// Set this to your deployed Cloudflare Worker URL, e.g. wss://two-stranger-chat.<you>.workers.dev/ws
 const SERVER = new URLSearchParams(location.search).get('server') || 'wss://two-stranger-chat.YOUR-SUBDOMAIN.workers.dev/ws';
 const home=document.getElementById('homeView'), chatView=document.getElementById('chatView');
 const chat=document.getElementById('chat'), text=document.getElementById('text');
@@ -107,14 +106,17 @@ function connect(){
   status.textContent='looking for a stranger…'; setChat(false);
   ws=new WebSocket(SERVER);
   ws.onmessage=e=>{const m=JSON.parse(e.data);
-    if(m.type==='waiting'){status.textContent='waiting for someone…';add('Waiting for a stranger to join…','sys');}
+    if(m.type==='waiting'){status.textContent='waiting…';add('Waiting for a stranger to join… 💜','sys');}
     if(m.type==='matched'){status.textContent='connected';add('You are now chatting with a stranger. Say hi! 👋','sys');setChat(true);}
     if(m.type==='message')add(m.text);
     if(m.type==='partner-left'){status.textContent='disconnected';add('Stranger disconnected. Press Skip to find another.','sys');setChat(false);}
   };
   ws.onerror=()=>{status.textContent='connection failed';add('Could not connect to the chat server yet.','sys');};
 }
-document.getElementById('startBtn').onclick=()=>{home.style.display='none';chatView.style.display='flex';chat.innerHTML='';connect();};
+function start(){home.style.display='none';chatView.style.display='flex';chat.innerHTML='';connect();}
+document.getElementById('startBtn').onclick=start;
+document.getElementById('openChatBtn').onclick=start;
+document.getElementById('lettersBtn').onclick=()=>alert('Secret Letters coming soon 💌');
 document.getElementById('skipBtn').onclick=()=>{ws&&ws.close();chat.innerHTML='';connect();};
 document.getElementById('bar').onsubmit=e=>{e.preventDefault();const t=text.value.trim();if(!t||!ws)return;
   ws.send(JSON.stringify({type:'message',text:t.slice(0,1000)}));add(t,'me');text.value='';};
