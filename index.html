@@ -97,32 +97,105 @@
     </form>
   </div>
 </div>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
-const SERVER = new URLSearchParams(location.search).get('server') || 'wss://two-stranger-chat.YOUR-SUBDOMAIN.workers.dev/ws';
+// Free realtime matching with no server/account of our own: visitors meet in a
+// public MQTT lobby, pair into a random private room topic, and chat there.
+// Messages are relayed live only; nothing is stored by this page.
+// (Swap this for the Cloudflare Worker in worker.js when a proper backend is set up.)
+const NS='akashworldwide-two-strangers-v1';
+const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const home=document.getElementById('homeView'), chatView=document.getElementById('chatView');
 const chat=document.getElementById('chat'), text=document.getElementById('text');
 const sendBtn=document.getElementById('sendBtn'), status=document.getElementById('status');
-let ws;
+const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+let client=null,brokerIdx=0,myId=rid(),state='idle',room=null,partnerSeen=0,timers=[];
 function add(t,cls=''){const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
 function setChat(on){text.disabled=!on;sendBtn.disabled=!on;if(on)text.focus();}
-function connect(){
-  status.textContent='looking for a stranger…'; setChat(false);
-  ws=new WebSocket(SERVER);
-  ws.onmessage=e=>{const m=JSON.parse(e.data);
-    if(m.type==='waiting'){status.textContent='waiting…';add('Waiting for a stranger to join… 💜','sys');}
-    if(m.type==='matched'){status.textContent='connected';add('You are now chatting with a stranger. Say hi! 👋','sys');setChat(true);}
-    if(m.type==='message')add(m.text);
-    if(m.type==='partner-left'){status.textContent='disconnected';add('Stranger disconnected. Press Skip to find another.','sys');setChat(false);}
-  };
-  ws.onerror=()=>{status.textContent='connection failed';add('Could not connect to the chat server yet.','sys');};
+function pub(topic,obj){if(client&&client.connected)client.publish(topic,JSON.stringify(obj));}
+function clearTimers(){timers.forEach(clearInterval);timers=[];}
+function joinRoom(r){
+  room=r;state='matched';partnerSeen=Date.now();
+  client.subscribe(NS+'/room/'+room,()=>{
+    pub(NS+'/room/'+room,{type:'hello',from:myId});
+    status.textContent='connected';add('You are now chatting with a stranger. Say hi! 👋','sys');setChat(true);
+  });
+  timers.push(setInterval(()=>pub(NS+'/room/'+room,{type:'ping',from:myId}),4000));
+  timers.push(setInterval(()=>{
+    if(state==='matched'&&Date.now()-partnerSeen>14000){
+      state='left';status.textContent='disconnected';setChat(false);
+      add('Stranger disconnected. Press Skip to find another.','sys');clearTimers();
+    }},2000));
 }
-function start(){home.style.display='none';chatView.style.display='flex';chat.innerHTML='';connect();}
+function lookForStranger(){
+  clearTimers();room=null;state='waiting';setChat(false);
+  status.textContent='looking for a stranger…';
+  add('Waiting for a stranger to join… 💜','sys');
+  const announce=()=>{if(state==='waiting')pub(NS+'/lobby',{type:'waiting',from:myId,ts:Date.now()});};
+  announce();timers.push(setInterval(announce,2500));
+}
+function onMessage(topic,buf){
+  let m;try{m=JSON.parse(buf.toString());}catch(e){return;}
+  if(!m||m.from===myId)return;
+  if(topic===NS+'/lobby'&&state==='waiting'&&myId<m.from&&Date.now()-(m.ts||0)<10000){
+    state='claiming';room=rid()+rid();
+    pub(NS+'/inbox/'+m.from,{type:'claim',from:myId,room:room});
+    setTimeout(()=>{if(state==='claiming')lookForStranger();},7000);
+  }
+  else if(topic===NS+'/inbox/'+myId&&m.type==='claim'&&state==='waiting'){
+    clearTimers();joinRoom(m.room);
+    pub(NS+'/inbox/'+m.from,{type:'accept',from:myId,room:m.room});
+  }
+  else if(topic===NS+'/inbox/'+myId&&m.type==='accept'&&state==='claiming'&&m.room===room){
+    clearTimers();joinRoom(room);
+  }
+  else if(room&&topic===NS+'/room/'+room){
+    partnerSeen=Date.now();
+    if(m.type==='message')add(String(m.text||'').slice(0,1000));
+    if(m.type==='leave'&&state==='matched'){
+      state='left';status.textContent='disconnected';setChat(false);
+      add('Stranger disconnected. Press Skip to find another.','sys');clearTimers();
+    }
+  }
+}
+function connect(){
+  status.textContent='connecting…';setChat(false);
+  client=mqtt.connect(BROKERS[brokerIdx],{connectTimeout:8000,reconnectPeriod:0});
+  let opened=false,failed=false;
+  client.on('connect',()=>{
+    opened=true;
+    client.subscribe([NS+'/lobby',NS+'/inbox/'+myId],()=>lookForStranger());
+  });
+  client.on('message',onMessage);
+  const fail=()=>{
+    if(failed||state==='matched')return;
+    failed=true;clearTimers();
+    try{client.end(true);}catch(e){}
+    brokerIdx++;
+    if(brokerIdx<BROKERS.length)connect();
+    else{status.textContent='connection failed';add('Could not connect right now. Press Skip to try again.','sys');}
+  };
+  client.on('error',fail);
+  client.on('close',()=>{if(opened)fail();});
+  setTimeout(()=>{if(!opened)fail();},9000);
+}
+function start(){home.style.display='none';chatView.style.display='flex';chat.innerHTML='';brokerIdx=0;connect();}
 document.getElementById('startBtn').onclick=start;
 document.getElementById('openChatBtn').onclick=start;
 document.getElementById('lettersBtn').onclick=()=>alert('Secret Letters coming soon 💌');
-document.getElementById('skipBtn').onclick=()=>{ws&&ws.close();chat.innerHTML='';connect();};
-document.getElementById('bar').onsubmit=e=>{e.preventDefault();const t=text.value.trim();if(!t||!ws)return;
-  ws.send(JSON.stringify({type:'message',text:t.slice(0,1000)}));add(t,'me');text.value='';};
+document.getElementById('skipBtn').onclick=()=>{
+  if(room)pub(NS+'/room/'+room,{type:'leave',from:myId});
+  clearTimers();chat.innerHTML='';
+  if(client&&client.connected){
+    const old=myId;myId=rid();
+    client.unsubscribe([NS+'/inbox/'+old,NS+'/room/'+room]);
+    client.subscribe(NS+'/inbox/'+myId,()=>lookForStranger());
+  }else{brokerIdx=0;connect();}
+};
+document.getElementById('bar').onsubmit=e=>{e.preventDefault();const t=text.value.trim();
+  if(!t||state!=='matched'||!room)return;
+  pub(NS+'/room/'+room,{type:'message',from:myId,text:t.slice(0,1000)});add(t,'me');text.value='';};
+window.addEventListener('beforeunload',()=>{if(room)pub(NS+'/room/'+room,{type:'leave',from:myId});});
 </script>
 </body>
 </html>
