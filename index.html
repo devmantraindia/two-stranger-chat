@@ -104,7 +104,7 @@
 // Messages are relayed live only; nothing is stored by this page.
 // (Swap this for the Cloudflare Worker in worker.js when a proper backend is set up.)
 const NS='akashworldwide-two-strangers-v1';
-const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const BROKERS=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const home=document.getElementById('homeView'), chatView=document.getElementById('chatView');
 const chat=document.getElementById('chat'), text=document.getElementById('text');
 const sendBtn=document.getElementById('sendBtn'), status=document.getElementById('status');
